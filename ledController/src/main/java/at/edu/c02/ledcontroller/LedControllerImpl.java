@@ -29,4 +29,12 @@ public class LedControllerImpl implements LedController {
         System.out.println("First light id is: " + firstLight.getInt("id"));
         System.out.println("First light color is: " + firstLight.getString("color"));
     }
+    @Override
+    public void turnOffAllLeds() throws IOException {
+        String[] ledIds = {"13", "14"};
+
+        for (String id : ledIds) {
+            apiService.setLight(id, false, "#fff");
+        }
+    }
 }

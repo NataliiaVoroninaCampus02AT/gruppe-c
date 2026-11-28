@@ -1,17 +1,21 @@
 package at.edu.c02.ledcontroller;
 
 import org.junit.Test;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
 
+import static org.mockito.Mockito.*;
 
 public class LedControllerTest {
-    /**
-     * This test is just here to check if tests get executed. Feel free to delete it when adding your own tests.
-     * Take a look at the stack calculator tests again if you are unsure where to start.
-     */
+
     @Test
-    public void dummyTest() {
-        assertEquals(1, 1);
+    public void testTurnOffAllLeds() throws Exception {
+
+        ApiService apiService = mock(ApiService.class);
+
+        LedController controller = new LedControllerImpl(apiService);
+
+        controller.turnOffAllLeds();
+
+        verify(apiService).setLight("13", false, "#fff");
+        verify(apiService).setLight("14", false, "#fff");
     }
 }
