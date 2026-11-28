@@ -53,13 +53,37 @@ public class ApiServiceImpl implements ApiService {
         }
 
 
+    private JSONObject performApiRequest(String urlString) throws IOException {
+        URL url = new URL(urlString);
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setRequestMethod("GET");
+        connection.setRequestProperty("X-LED-Group-Key", "Todo");
+
+        BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+        StringBuilder sb = new StringBuilder();
+
         BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8));
         StringBuilder sb = new StringBuilder();
         int character;
         while ((character = reader.read()) != -1) {
             sb.append((char) character);
         }
+        reader.close();
 
         return new JSONObject(sb.toString());
+    }
+
+    @Override
+    public JSONObject getLights() throws IOException {
+        String url = "https://campus02-led-server.vercel.app/api/rest/getLights";
+        return performApiRequest(url);
+    }
+
+    @Override
+    public JSONObject getLight(String id) throws IOException {
+
+        return new JSONObject(sb.toString());
+        String url = "https://campus02-led-server.vercel.app/api/rest/getLight/" + id;
+        return performApiRequest(url);
     }
 }
