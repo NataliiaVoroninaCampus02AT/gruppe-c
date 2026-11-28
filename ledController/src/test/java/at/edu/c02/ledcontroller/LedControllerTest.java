@@ -4,6 +4,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
 
+import static org.mockito.Mockito.*;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -15,6 +16,16 @@ import static org.mockito.Mockito.when;
 public class LedControllerTest {
 
     @Test
+    public void testTurnOffAllLeds() throws Exception {
+
+        ApiService apiService = mock(ApiService.class);
+
+        LedController controller = new LedControllerImpl(apiService);
+
+        controller.turnOffAllLeds();
+
+        verify(apiService).setLight("13", false, "#fff");
+        verify(apiService).setLight("14", false, "#fff");
     public void testGetGroupLedsReturnsLightsFromApi() throws Exception {
         // 1. Mock für ApiService erstellen
         ApiService apiServiceMock = mock(ApiService.class);

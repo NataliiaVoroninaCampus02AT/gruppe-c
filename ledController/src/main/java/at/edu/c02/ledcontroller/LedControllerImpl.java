@@ -31,6 +31,13 @@ public class LedControllerImpl implements LedController {
         System.out.println("First light color is: " + firstLight.getString("color"));
     }
     @Override
+    public void turnOffAllLeds() throws IOException {
+        String[] ledIds = {"13", "14"};
+
+        for (String id : ledIds) {
+            apiService.setLight(id, false, "#fff");
+        }
+    }
     public void runLight(String color, int rotations) throws Exception {
         // 1. Zuerst werden alle Gruppen-LEDs ausgeschaltet.
         // (Da wir noch keine Methode zum Ausschalten haben, überspringen wir das hier vorerst,
