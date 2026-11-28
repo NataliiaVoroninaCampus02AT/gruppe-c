@@ -20,13 +20,17 @@ public class LedControllerImpl implements LedController {
     public void demo() throws IOException
     {
         // Call `getLights`, the response is a json object in the form `{ "lights": [ { ... }, { ... } ] }`
-        JSONObject response = apiService.getLights();
-        // get the "lights" array from the response
-        JSONArray lights = response.getJSONArray("lights");
+        JSONArray lights = getGroupLeds();
         // read the first json object of the lights array
         JSONObject firstLight = lights.getJSONObject(0);
         // read int and string properties of the light
         System.out.println("First light id is: " + firstLight.getInt("id"));
         System.out.println("First light color is: " + firstLight.getString("color"));
+    }
+
+    @Override
+    public JSONArray getGroupLeds() throws IOException {
+        JSONObject response = apiService.getLights();
+        return response.getJSONArray("lights");
     }
 }
