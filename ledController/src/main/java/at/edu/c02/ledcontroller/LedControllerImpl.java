@@ -19,6 +19,9 @@ public class LedControllerImpl implements LedController {
     @Override
     public void demo() throws IOException
     {
+        // Call `getLights`, the response is a json object in the form `{ "lights": [ { ... }, { ... } ] }`
+        JSONArray lights = getGroupLeds();
+        // read the first json object of the lights array
         JSONObject response = apiService.getLights();
         System.out.println(response.toString(4));
         JSONArray lights = response.getJSONArray("lights");
@@ -29,6 +32,9 @@ public class LedControllerImpl implements LedController {
     }
 
     @Override
+    public JSONArray getGroupLeds() throws IOException {
+        JSONObject response = apiService.getLights();
+        return response.getJSONArray("lights");
     public void groupStatus() throws IOException
     {
         JSONObject response = apiService.getLights();
