@@ -6,4 +6,5 @@ import java.io.IOException;
 
 public interface ApiService {
     JSONObject getLights() throws IOException;
+    JSONObject setLed(int id, String color, boolean on) throws IOException;
 }
