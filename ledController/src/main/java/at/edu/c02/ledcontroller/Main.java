@@ -8,7 +8,7 @@ public class Main {
     /**
      * This is the main program entry point. TODO: add new commands when implementing additional features.
      */
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, Exception {
         LedController ledController = new LedControllerImpl(new ApiServiceImpl());
 
         String input = "";
@@ -22,6 +22,18 @@ public class Main {
             if(input.equalsIgnoreCase("demo"))
             {
                 ledController.demo();
+            }
+
+            if (input.startsWith("run")) {
+
+                String[] parts = input.split(" ");
+                if (parts.length == 3) {
+                    String color = parts[1];
+                    int rotations = Integer.parseInt(parts[2]);
+                    ledController.runLight(color, rotations);
+                } else {
+                    System.out.println("Falsches Format! Benutze: run <farbe> <umdrehungen> (z.B. run red 2)");
+                }
             }
         }
     }
